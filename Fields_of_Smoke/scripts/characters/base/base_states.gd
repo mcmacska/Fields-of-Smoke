@@ -102,7 +102,7 @@ func capture(delta):
 		set_target(base.global_position)
 	
 	# stop when close enough
-	if global_position.distance_to(base.global_position) < 8.0:
+	if global_position.distance_to(base.global_position) < 2.0:
 		velocity = Vector3.ZERO
 		return
 	# Navigation is finished / no path available.

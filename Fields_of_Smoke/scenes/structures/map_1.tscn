@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cs0bg00kamhhu" path="res://assets/structures/map_1.glb" id="1_ff322"]
 [ext_resource type="PackedScene" uid="uid://d0q05auuto2ra" path="res://scenes/structures/concrete_cover.tscn" id="2_7d4wa"]
+[ext_resource type="PackedScene" uid="uid://rh3funbeddhq" path="res://scenes/misc/desk.tscn" id="3_eq3ay"]
+[ext_resource type="PackedScene" uid="uid://dlxfysg3nvy8t" path="res://scenes/misc/chair.tscn" id="4_x86b4"]
 
 [sub_resource type="FogMaterial" id="FogMaterial_128hy"]
 density = 0.8
@@ -21,9 +23,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.5, 0.432, 4.608019)
 [node name="concrete_cover4" parent="." unique_id=406803810 instance=ExtResource("2_7d4wa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.5, 0.432, 4.608019)
 
-[node name="map_1" parent="." unique_id=1573673774 instance=ExtResource("1_ff322")]
+[node name="map_1" parent="." unique_id=1093076797 instance=ExtResource("1_ff322")]
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=1912331361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2216797, 4.216503, -313.88815)
 size = Vector3(315.98, 9.204712, 77.07)
 material = SubResource("FogMaterial_128hy")
+
+[node name="Desk" parent="." unique_id=1335287202 instance=ExtResource("3_eq3ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.212395, -0.0660699, 48.56239)
+
+[node name="Chair" parent="." unique_id=1206433965 instance=ExtResource("4_x86b4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 71.33001, -0.066, 49.38367)
