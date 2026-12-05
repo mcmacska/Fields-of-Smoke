@@ -2,14 +2,18 @@
 
 [ext_resource type="Script" uid="uid://x0po3mwnhjp3" path="res://scripts/weapons/weapon.gd" id="1_uxn4k"]
 [ext_resource type="PackedScene" uid="uid://1eeivr1vor4q" path="res://scenes/misc/bullet_hole.tscn" id="2_0rtie"]
+[ext_resource type="PackedScene" uid="uid://vk2xkl3l8p2g" path="res://scenes/misc/bullet_impact.tscn" id="3_duyow"]
 [ext_resource type="PackedScene" uid="uid://dk5ovh0gistlw" path="res://assets/weapons/m1_garand.glb" id="4_4uykt"]
 [ext_resource type="PackedScene" uid="uid://c7x4gkses0oq4" path="res://assets/weapons/muzzle.glb" id="4_b37ah"]
+[ext_resource type="PackedScene" uid="uid://dxqyuux56j7cc" path="res://scenes/weapons/bullet_tracer.tscn" id="4_sl4pr"]
 [ext_resource type="AudioStream" uid="uid://mpt1joh3um3u" path="res://assets/weapons/gunshot_rifle.mp3" id="5_b37ah"]
 [ext_resource type="AudioStream" uid="uid://cgcrv7mgqikr5" path="res://assets/weapons/reload_rifle.mp3" id="6_anm00"]
 
 [node name="Weapon" type="Node3D" unique_id=70947009]
 script = ExtResource("1_uxn4k")
 bullet_hole_scene = ExtResource("2_0rtie")
+bullet_impact_scene = ExtResource("3_duyow")
+bullet_tracer_scene = ExtResource("4_sl4pr")
 
 [node name="m1_garand" parent="." unique_id=830846358 instance=ExtResource("4_4uykt")]
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ctup1i13in0bk" path="res://scripts/weapons/frag_grenade_throwable.gd" id="1_kmhl2"]
 [ext_resource type="PackedScene" uid="uid://dle1wfbe52gfx" path="res://assets/weapons/frag_grenade.glb" id="2_kmhl2"]
-[ext_resource type="PackedScene" uid="uid://vk2xkl3l8p2g" path="res://scenes/misc/explosion.tscn" id="3_aajn0"]
+[ext_resource type="PackedScene" uid="uid://dbc0tc0lhlk2q" path="res://scenes/misc/explosion.tscn" id="3_aajn0"]
 [ext_resource type="AudioStream" uid="uid://cs1gbaj3m5ykq" path="res://assets/weapons/frag_grenade.mp3" id="4_0kyv5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0kyv5"]

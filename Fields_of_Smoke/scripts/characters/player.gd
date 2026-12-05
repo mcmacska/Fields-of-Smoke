@@ -52,6 +52,7 @@ var ads: bool = false
 signal ammo_changed(current, max)
 signal aim_changed(is_ads)
 signal hit()
+var shoot_requested := false
 
 var current_interactable: Interactable
 
@@ -119,7 +120,7 @@ func _process(delta):
 		current_interactable.interact(self)
 		current_interactable = null
 	else:
-		# handle shooting
+		# handle shooting # TODO: move bullet tracer spawning to _physics_process
 		if Input.is_action_pressed("shoot"):
 			if (await current_weapon.trigger_held(camera.global_transform) == true):
 				Achievements.increment_stat("shot", 1)

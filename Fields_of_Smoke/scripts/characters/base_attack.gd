@@ -10,7 +10,6 @@ func weapon_shooting():
 	if weapon.current_ammo < 1:
 		weapon.reload()
 	else:
-		pass
 		weapon.primary_action(muzzle.global_transform)
 
 
@@ -40,7 +39,6 @@ func rotate_towards(dir: Vector3, delta: float) -> void:
 
 
 func take_damage(amount):
-	print("damage taken: ", amount)
 	health -= amount
 	health_changed.emit(health, max_health)
 	

@@ -24,30 +24,40 @@ func get_closest_base() -> Node3D:
 func get_closest_target():
 	var closest: Node3D = null
 	var closest_distance = INF
+	var candidates: Array = []
+	
 	for t in targets:
-		if not is_instance_valid(t) or !create_ray(t):
+		if not is_instance_valid(t):
 			continue
 
-		var dist = global_position.distance_to(t.global_position)
-		if dist < closest_distance:
-			closest_distance = dist
-			closest = t
+		var dist := global_position.distance_squared_to(t.global_position)
+		candidates.append({
+			"target": t,
+			"distance": dist
+		})
+		
+	# sort closest to furthest
+	candidates.sort_custom(func(a, b):
+		return a.distance < b.distance
+	)
 	
-	return closest
+	# check visibility in distance order
+	for candidate in candidates:
+		var t: Node3D = candidate.target
+		if create_ray(t):
+			return t
 
 
 func create_ray(body_node: Node3D) -> bool:
 	var from = global_position + eye_level_origin
 	var to = body_node.global_position
 	
-	var space_state = get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(from, to)
-	query.exclude = [self]
-	
-	var result = space_state.intersect_ray(query)
-	if result:
-		return result.collider == body_node # print("somebody touched my spaget")
-	return false
+	query.exclude = [get_rid()]
+
+	var result = get_world_3d().direct_space_state.intersect_ray(query)
+	return not result.is_empty() and result.collider == body_node
+
 
 func drop():
 	if loot:

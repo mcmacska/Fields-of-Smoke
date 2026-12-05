@@ -11,7 +11,7 @@ enum State {
 
 # navigation
 @export var nav_agent_3d: NavigationAgent3D
-const UPDATE_TIME: float = 0.2
+const UPDATE_TIME: float = 1.0
 const SMOOTHING_FACTOR: float = 0.1
 
 var update_timer: float = 0.0
@@ -21,9 +21,18 @@ var current_point_index := 0
 var target
 var base
 
+# attack
+var WAIT_TIME_BEFORE_ATTACK: float = randf_range(0.2, 0.3)
+var VISION_TIME_BEFORE_ATTACK: float = randf_range(0.2, 0.3)
+var wait_timer: float = WAIT_TIME_BEFORE_ATTACK
+var vision_timer = VISION_TIME_BEFORE_ATTACK
+
 
 func update_state(delta):
-	target = get_closest_target()
+	vision_timer -= delta
+	if vision_timer <= 0.0:
+		target = get_closest_target()
+		vision_timer = VISION_TIME_BEFORE_ATTACK
 	# print("target: ", target)
 	base = get_closest_base()
 	# if it can see the target, attack it
@@ -73,22 +82,30 @@ func chase(delta):
 	rotate_towards(dir, delta)
 	velocity = dir.normalized() * speed
 
-#bad
+
 func attack(delta):
-	if not target:
+	if not is_instance_valid(target):
 		return
-	
+		
 	if target.is_dead:
 		targets.erase(target)
 		target = null
 		return
 	
-	velocity = Vector3.ZERO
-	
+	# always rotate smoothly
 	var dir = target.global_position - global_position
 	rotate_towards(dir, delta)
+
+	velocity = Vector3.ZERO
+	
+	wait_timer -= delta
+	# wait before attacking
+	if wait_timer > 0.0:
+		return
+	
 	if is_aiming_at_target(target):
 		weapon_shooting()
+	wait_timer = WAIT_TIME_BEFORE_ATTACK
 	
 
 func capture(delta):

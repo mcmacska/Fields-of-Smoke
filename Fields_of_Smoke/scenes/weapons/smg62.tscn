@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ddifvcs23p3rd" path="res://scripts/weapons/smg62.gd" id="1_v6tur"]
 [ext_resource type="PackedScene" uid="uid://1eeivr1vor4q" path="res://scenes/misc/bullet_hole.tscn" id="2_y0nh7"]
+[ext_resource type="PackedScene" uid="uid://vk2xkl3l8p2g" path="res://scenes/misc/bullet_impact.tscn" id="3_y0nh7"]
 [ext_resource type="PackedScene" uid="uid://c7x4gkses0oq4" path="res://assets/weapons/muzzle.glb" id="4_4xffn"]
+[ext_resource type="PackedScene" uid="uid://dxqyuux56j7cc" path="res://scenes/weapons/bullet_tracer.tscn" id="4_ospwa"]
 [ext_resource type="AudioStream" uid="uid://duhmw6epouk8a" path="res://assets/weapons/gunshot_smg.mp3" id="5_ads01"]
 [ext_resource type="AudioStream" uid="uid://cgcrv7mgqikr5" path="res://assets/weapons/reload_rifle.mp3" id="6_b3ntx"]
 [ext_resource type="PackedScene" uid="uid://dnh4hl1dstxwr" path="res://assets/weapons/smg62.glb" id="7_y0nh7"]
@@ -10,6 +12,8 @@
 [node name="Weapon" type="Node3D" unique_id=70947009]
 script = ExtResource("1_v6tur")
 bullet_hole_scene = ExtResource("2_y0nh7")
+bullet_impact_scene = ExtResource("3_y0nh7")
+bullet_tracer_scene = ExtResource("4_ospwa")
 
 [node name="smg62" parent="." unique_id=1931089639 instance=ExtResource("7_y0nh7")]
 

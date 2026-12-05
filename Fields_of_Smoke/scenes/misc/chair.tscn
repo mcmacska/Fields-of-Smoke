@@ -2,8 +2,4 @@
 
 [ext_resource type="PackedScene" uid="uid://cdgc5p8xgtng1" path="res://assets/misc/chair.glb" id="1_cdfsq"]
 
-[node name="Chair" type="RigidBody3D" unique_id=1335287202]
-collision_layer = 4
-collision_mask = 7
-
-[node name="chair" parent="." unique_id=139233968 instance=ExtResource("1_cdfsq")]
+[node name="chair" unique_id=139233968 instance=ExtResource("1_cdfsq")]

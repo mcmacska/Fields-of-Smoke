@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c3iv2awn1y35r"]
+
+[ext_resource type="Script" uid="uid://dme6k4mdwkkjp" path="res://scripts/settings_menu.gd" id="1_vs13d"]
+
+[node name="Settings" type="CanvasLayer" unique_id=22342374]
+script = ExtResource("1_vs13d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1121278435]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -36.0
+offset_right = 100.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1392179230]
+layout_mode = 2
+
+[node name="ParticlesCheckButton" type="CheckButton" parent="VBoxContainer/HBoxContainer" unique_id=987124397]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bullet particle effects"
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=1689286896]
+layout_mode = 2
+text = "Back to main menu"
+
+[connection signal="toggled" from="VBoxContainer/HBoxContainer/ParticlesCheckButton" to="." method="_on_particles_check_button_toggled"]
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]

@@ -6,6 +6,8 @@ class_name BaseWeapon
 # bullet stats
 @export var damage: int = 22
 @export var bullet_hole_scene: PackedScene
+@export var bullet_impact_scene: PackedScene
+@export var bullet_tracer_scene: PackedScene
 @export var accuracy: float = 0.02
 
 #var projectile_scene = preload("res://scenes/weapons/projectile3d.tscn")
@@ -14,8 +16,10 @@ class_name BaseWeapon
 @export var full_ammo: int = 100
 
 # effects
+var has_bullet_effects: bool = GlobalSettings.particles_enabled
 @onready var gunshot_sound = $GunshotSound
 @onready var reload_sound = $ReloadSound
+@onready var muzzle = $Muzzle
 @onready var muzzle_flash = $Muzzle/MuzzleFlash
 @onready var flash = $Muzzle/Flash
 const muzzle_flash_time: float = 0.05
@@ -35,6 +39,7 @@ var is_ads: bool = false
 @export var ads_position: Vector3
 
 var camera_transform: Transform3D
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -100,7 +105,10 @@ func create_ray(camera_trans: Transform3D, shooter: CharacterBody3D):
 	
 	var result = space_state.intersect_ray(query)
 	if result:
-		spawn_bullet_hole(result)
+		if has_bullet_effects:
+			#spawn_bullet_tracer(muzzle.global_position, to)
+			spawn_bullet_hole(result)
+			spawn_bullet_impact(result)
 		apply_damage(result.collider, shooter)
 		set_push_strength(result.collider, direction)
 		
@@ -121,11 +129,28 @@ func apply_damage(body: Node3D, shooter: CharacterBody3D):
 
 
 func spawn_bullet_hole(hit):
+	if hit.collider.is_in_group("player"):
+		return
 	var hole = bullet_hole_scene.instantiate()
 	get_tree().current_scene.add_child(hole)
 	hole.global_transform.origin = hit.position
 	# Align decal to surface normal
 	hole.look_at(hit.position + hit.normal, Vector3.UP)
+
+
+func spawn_bullet_impact(hit):
+	if hit.collider.is_in_group("player"):
+		return
+	var impact = bullet_impact_scene.instantiate()
+	get_tree().current_scene.add_child(impact)
+	impact.global_position = hit.position
+	impact.explode()
+
+
+func spawn_bullet_tracer(from: Vector3, to: Vector3):
+	var tracer = bullet_tracer_scene.instantiate()
+	get_tree().current_scene.add_child(tracer)
+	tracer.initialize(from, to, 128.0)
 	
 	
 func set_push_strength(body: Node3D, direction:  Vector3):
