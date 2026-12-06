@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var hurt_sound = $HurtSound
 @onready var crosshair = $Crosshair
 @onready var interact_text = $Crosshair/InteractText
+@onready var fps = $Fps
 @onready var ach_text = $AchievementText
 #idk így jobb szeretem de ha nem tetszik így átírjuk
 @export var hithair: TextureRect
@@ -42,6 +43,10 @@ func _ready() -> void:
 	
 	if Achievements:
 		Achievements.achievement_unlocked.connect(on_achievement_unlocked)
+
+
+func _process(_delta: float) -> void:
+	fps.text = "FPS: %d" % Engine.get_frames_per_second()
 
 
 func on_player_interactable(new_interactable: Interactable):

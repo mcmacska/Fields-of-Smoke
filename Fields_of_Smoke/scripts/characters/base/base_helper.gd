@@ -13,7 +13,7 @@ func get_closest_base() -> Node3D:
 		if b.base_owner == friends_group_name:
 			continue
 		
-		var dist = global_position.distance_to(b.global_position)
+		var dist = global_position.distance_squared_to(b.global_position)
 		if dist < min_dist:
 			min_dist = dist
 			closest = b

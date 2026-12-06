@@ -36,10 +36,6 @@ func _ready():
 		baseContainer.add_child(capture_bar_ui)
 		capture_bar_ui.setup_bar(point.max_capture_points, point.bar_name)
 		point.progress_changed.connect(capture_bar_ui.set_progress)
-		
-
-#func _process(delta: float) -> void:
-	#print(Engine.get_frames_per_second())
 
 
 func _input(event):

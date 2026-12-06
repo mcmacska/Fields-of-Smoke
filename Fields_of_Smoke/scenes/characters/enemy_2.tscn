@@ -16,7 +16,7 @@ points = PackedVector3Array(-80, 40, -50, 80, 40, -50, 80, -40, -50, -80, -40, -
 
 [node name="Character_2" type="CharacterBody3D" unique_id=1336977627 node_paths=PackedStringArray("nav_agent_3d", "weapon") groups=["enemies"]]
 collision_layer = 2
-collision_mask = 7
+collision_mask = 5
 script = ExtResource("1_k4xaa")
 nav_agent_3d = NodePath("NavigationAgent3D")
 weapon = NodePath("Weapon")

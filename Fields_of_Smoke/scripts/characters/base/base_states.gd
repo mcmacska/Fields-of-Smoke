@@ -11,10 +11,10 @@ enum State {
 
 # navigation
 @export var nav_agent_3d: NavigationAgent3D
-const UPDATE_TIME: float = 1.0
-const SMOOTHING_FACTOR: float = 0.1
+var UPDATE_TIME: float = randf_range(1.5, 1.7)
+var update_timer: float = UPDATE_TIME
 
-var update_timer: float = 0.0
+#const SMOOTHING_FACTOR: float = 0.1
 
 var current_state = State.PATROL
 var current_point_index := 0
@@ -23,22 +23,31 @@ var base
 
 # attack
 var WAIT_TIME_BEFORE_ATTACK: float = randf_range(0.2, 0.3)
-var VISION_TIME_BEFORE_ATTACK: float = randf_range(0.2, 0.3)
+var VISION_TIME: float = randf_range(0.2, 0.3)
+var CAPTURE_TIME: float = randf_range(0.5, 0.8)
 var wait_timer: float = WAIT_TIME_BEFORE_ATTACK
-var vision_timer = VISION_TIME_BEFORE_ATTACK
+var vision_timer = VISION_TIME
+var caption_timer = CAPTURE_TIME
+
+var ROTATE_TIME: float = randf_range(0.01, 0.02)
+var rotate_timer: float = ROTATE_TIME
 
 
 func update_state(delta):
 	vision_timer -= delta
+	caption_timer -= delta
 	if vision_timer <= 0.0:
 		target = get_closest_target()
-		vision_timer = VISION_TIME_BEFORE_ATTACK
+		vision_timer = VISION_TIME
 	# print("target: ", target)
-	base = get_closest_base()
+	if caption_timer <= 0.0:
+		base = get_closest_base()
+		caption_timer = CAPTURE_TIME
+	
 	# if it can see the target, attack it
 	if target:
 		print("target: ", target)
-		if global_position.distance_to(target.global_position) < attack_range:
+		if global_position.distance_squared_to(target.global_position) < attack_range:
 			current_state = State.ATTACK
 		else:
 			current_state = State.CHASE
@@ -66,9 +75,11 @@ func chase(delta):
 		return Vector3.ZERO
 
 	# tell navigation agent where we want to go
-	if update_timer <= 0.0:
-		update_timer = UPDATE_TIME
-		set_target(target.global_position)
+	if update_timer > 0.0:
+		return
+	
+	update_timer = UPDATE_TIME
+	set_target(target.global_position)
 	
 	# Navigation is finished / no path available.
 	if nav_agent_3d.is_navigation_finished():
@@ -79,7 +90,11 @@ func chase(delta):
 	# move toward that point instead of directly toward base.
 	var dir := global_position.direction_to(next_position)
 	
-	rotate_towards(dir, delta)
+	rotate_timer -= delta
+	if rotate_timer <= 0.0:
+		rotate_towards(dir, delta)
+		rotate_timer = ROTATE_TIME
+	
 	velocity = dir.normalized() * speed
 
 
@@ -94,7 +109,10 @@ func attack(delta):
 	
 	# always rotate smoothly
 	var dir = target.global_position - global_position
-	rotate_towards(dir, delta)
+	rotate_timer -= delta
+	if rotate_timer <= 0.0:
+		rotate_towards(dir, delta)
+		rotate_timer = ROTATE_TIME
 
 	velocity = Vector3.ZERO
 	
@@ -111,15 +129,15 @@ func attack(delta):
 func capture(delta):
 	if not base:
 		return
-	#print("global scale: ", global_transform.basis.get_scale())
-	#print("position: ", global_position)
 	# tell navigation agent where we want to go
-	if update_timer <= 0.0:
-		update_timer = UPDATE_TIME
-		set_target(base.global_position)
+	if update_timer > 0.0:
+		return
+			
+	update_timer = UPDATE_TIME
+	set_target(base.global_position)
 	
 	# stop when close enough
-	if global_position.distance_to(base.global_position) < 2.0:
+	if global_position.distance_squared_to(base.global_position) < 4.0:
 		velocity = Vector3.ZERO
 		return
 	# Navigation is finished / no path available.
@@ -127,13 +145,15 @@ func capture(delta):
 		velocity = Vector3.ZERO
 		return
 	# get the next point along the navigation path.
-	var next_position := nav_agent_3d.get_next_path_position()
-	
+	var next_position: Vector3 = nav_agent_3d.get_next_path_position()
 	# move toward that point instead of directly toward base.
-	var dir := global_position.direction_to(next_position)
+	var dir: Vector3 = global_position.direction_to(next_position)
 	
-	rotate_towards(dir, delta)
-	#velocity = dir.normalized() * speed
+	rotate_timer -= delta
+	if rotate_timer <= 0.0:
+		rotate_towards(dir, delta)
+		rotate_timer = ROTATE_TIME
+
 	velocity = dir * speed
 
 
@@ -146,7 +166,11 @@ func patrol(delta):
 	if dir.length_squared() < 0.000001:
 		return # prevent invalid basis
 	
-	rotate_towards(dir, delta)
+	rotate_timer -= delta
+	if rotate_timer <= 0.0:
+		rotate_towards(dir, delta)
+		rotate_timer = ROTATE_TIME
+		
 	if dir.length() < 5:
 		current_point_index = (current_point_index + 1) % patrol_points.size()
 		return

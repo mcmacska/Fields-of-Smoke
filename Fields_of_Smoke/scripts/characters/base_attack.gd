@@ -2,6 +2,8 @@ extends BaseHelper
 
 class_name BaseAttack
 
+const AIM_DOT_THRESHOLD := 0.98480775
+
 func weapon_shooting():
 	if weapon.full_ammo < 1:
 		print("no ammo")
@@ -13,29 +15,49 @@ func weapon_shooting():
 		weapon.primary_action(muzzle.global_transform)
 
 
-func is_aiming_at_target(target: Node3D) -> bool:
-	var dir = target.global_position - global_position
-	if dir.length_squared() < 0.000001:
+#func is_aiming_at_target(target: Node3D) -> bool:
+	#var dir = target.global_position - global_position
+	#if dir.length_squared() < 0.000001:
+		#return false
+	#
+	#var to_target = dir.normalized()
+	#var forward = -global_transform.basis.z
+	#var dot = forward.dot(to_target)
+	#
+	##10 degrees tolerance
+	#return dot > cos(deg_to_rad(10.0))
+	
+func is_aiming_at_target(enemy: Node3D) -> bool:
+	var dir := enemy.global_position - global_position
+	var distance_squared := dir.length_squared()
+
+	if distance_squared < 0.000001:
 		return false
 	
-	var to_target = dir.normalized()
-	var forward = -global_transform.basis.z
-	var dot = forward.dot(to_target)
+	return -global_basis.z.dot(dir) > AIM_DOT_THRESHOLD * sqrt(distance_squared)
+
+
+#func rotate_towards(dir: Vector3, delta: float) -> void:
+	#if dir == Vector3.ZERO:
+		#return
+		#
+	#var target_basis = Basis.looking_at(dir, Vector3.UP)
+	#
+	#global_transform.basis = global_transform.basis.slerp(
+		#target_basis,
+		#5.0 * delta
+	#)
 	
-	#10 degrees tolerance
-	return dot > cos(deg_to_rad(10.0))
-
-
 func rotate_towards(dir: Vector3, delta: float) -> void:
-	if dir == Vector3.ZERO:
+	if dir.length_squared() < 0.000001:
 		return
-		
-	var target_basis = Basis.looking_at(dir, Vector3.UP)
-	
-	global_transform.basis = global_transform.basis.slerp(
-		target_basis,
-		5.0 * delta
-	)
+
+	var target_rotation := Basis.looking_at(dir, Vector3.UP).get_rotation_quaternion()
+	var current_rotation := global_basis.get_rotation_quaternion()
+
+	var weight := clampf(5.0 * delta, 0.0, 1.0)
+
+	global_basis = Basis(current_rotation.slerp(target_rotation, weight))
 
 
 func take_damage(amount):

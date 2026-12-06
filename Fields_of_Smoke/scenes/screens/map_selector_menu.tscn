@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cb87f6bywn5p0"]
+
+[ext_resource type="Script" uid="uid://l6vnspepjlxm" path="res://scripts/map_selector_menu.gd" id="1_cmtgv"]
+
+[node name="Menu" type="CanvasLayer" unique_id=22342374]
+script = ExtResource("1_cmtgv")
+
+[node name="Start" type="Button" parent="." unique_id=2131312460]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -205.0
+offset_top = -36.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Play game"
+
+[node name="Back" type="Button" parent="." unique_id=1307898196]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 205.0
+offset_bottom = 36.0
+text = "Back to main menu"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=89839471]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -36.0
+offset_right = 100.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1629292049]
+layout_mode = 2
+
+[node name="Map1" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=962042153]
+layout_mode = 2
+text = "Map 1"
+
+[node name="Map2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=543598676]
+layout_mode = 2
+text = "Map 2"
+
+[node name="Map3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1151519145]
+layout_mode = 2
+text = "Map 3"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Map1" to="." method="_on_map_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Map2" to="." method="_on_map_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Map3" to="." method="_on_map_3_pressed"]
