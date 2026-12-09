@@ -11,7 +11,6 @@ func _ready():
 	health = max_health
 
 func take_damage(amount):
-	print("damage taken: ", amount)
 	health -= amount
 	emit_signal("health_changed", health, max_health)
 	Achievements.increment_stat("hit", 1)

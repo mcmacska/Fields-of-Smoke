@@ -37,4 +37,3 @@ func _ready() -> void:
 	# set capture points
 	health = max_health
 	bases = get_tree().get_nodes_in_group("capture_points")
-	print("bases: ", bases)

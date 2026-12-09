@@ -2,6 +2,16 @@ extends BaseStats
 
 class_name BaseHelper
 
+var ray_query := PhysicsRayQueryParameters3D.new()
+
+
+func init_ray():
+	ray_query.collision_mask = collision_mask
+	ray_query.collide_with_areas = false
+	ray_query.collide_with_bodies = true
+	ray_query.exclude = [get_rid()]
+	
+
 func get_closest_base() -> Node3D:
 	var closest = null
 	var min_dist = INF
@@ -22,8 +32,8 @@ func get_closest_base() -> Node3D:
 
 
 func get_closest_target():
-	var closest: Node3D = null
-	var closest_distance = INF
+	#var closest: Node3D = null
+	#var closest_distance = INF
 	var candidates: Array = []
 	
 	for t in targets:
@@ -52,10 +62,10 @@ func create_ray(body_node: Node3D) -> bool:
 	var from = global_position + eye_level_origin
 	var to = body_node.global_position
 	
-	var query = PhysicsRayQueryParameters3D.create(from, to)
-	query.exclude = [get_rid()]
-
-	var result = get_world_3d().direct_space_state.intersect_ray(query)
+	ray_query.from = from
+	ray_query.to = to
+	
+	var result := get_world_3d().direct_space_state.intersect_ray(ray_query)
 	return not result.is_empty() and result.collider == body_node
 
 

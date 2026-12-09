@@ -27,27 +27,26 @@ func weapon_shooting():
 	##10 degrees tolerance
 	#return dot > cos(deg_to_rad(10.0))
 	
+#func is_aiming_at_target(enemy: Node3D) -> bool:
+	#var dir := enemy.global_position - global_position
+	#var distance_squared := dir.length_squared()
+#
+	#if distance_squared < 0.000001:
+		#return false
+	#
+	#return -global_basis.z.dot(dir) > AIM_DOT_THRESHOLD * sqrt(distance_squared)
+
+
 func is_aiming_at_target(enemy: Node3D) -> bool:
 	var dir := enemy.global_position - global_position
-	var distance_squared := dir.length_squared()
+	var dot := -global_basis.z.dot(dir)
 
-	if distance_squared < 0.000001:
+	if dot <= 0.0:
 		return false
-	
-	return -global_basis.z.dot(dir) > AIM_DOT_THRESHOLD * sqrt(distance_squared)
+
+	return dot * dot > AIM_DOT_THRESHOLD * AIM_DOT_THRESHOLD * dir.length_squared()
 
 
-#func rotate_towards(dir: Vector3, delta: float) -> void:
-	#if dir == Vector3.ZERO:
-		#return
-		#
-	#var target_basis = Basis.looking_at(dir, Vector3.UP)
-	#
-	#global_transform.basis = global_transform.basis.slerp(
-		#target_basis,
-		#5.0 * delta
-	#)
-	
 func rotate_towards(dir: Vector3, delta: float) -> void:
 	if dir.length_squared() < 0.000001:
 		return

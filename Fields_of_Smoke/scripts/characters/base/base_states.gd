@@ -11,8 +11,8 @@ enum State {
 
 # navigation
 @export var nav_agent_3d: NavigationAgent3D
-var UPDATE_TIME: float = randf_range(1.5, 1.7)
-var update_timer: float = UPDATE_TIME
+var NAV_TIME: float = randf_range(1.5, 1.7)
+var nav_timer: float = NAV_TIME
 
 #const SMOOTHING_FACTOR: float = 0.1
 
@@ -23,30 +23,29 @@ var base
 
 # attack
 var WAIT_TIME_BEFORE_ATTACK: float = randf_range(0.2, 0.3)
-var VISION_TIME: float = randf_range(0.2, 0.3)
-var CAPTURE_TIME: float = randf_range(0.5, 0.8)
+var VISION_TIME: float = randf_range(0.25, 0.5)
+var CAPTURE_TIME: float = randf_range(0.5, 1.0)
 var wait_timer: float = WAIT_TIME_BEFORE_ATTACK
 var vision_timer = VISION_TIME
 var caption_timer = CAPTURE_TIME
 
-var ROTATE_TIME: float = randf_range(0.01, 0.02)
+var ROTATE_TIME: float = randf_range(0.025, 0.05)
 var rotate_timer: float = ROTATE_TIME
 
 
 func update_state(delta):
+	nav_timer -= delta
 	vision_timer -= delta
 	caption_timer -= delta
 	if vision_timer <= 0.0:
 		target = get_closest_target()
 		vision_timer = VISION_TIME
-	# print("target: ", target)
 	if caption_timer <= 0.0:
 		base = get_closest_base()
 		caption_timer = CAPTURE_TIME
 	
 	# if it can see the target, attack it
 	if target:
-		print("target: ", target)
 		if global_position.distance_squared_to(target.global_position) < attack_range:
 			current_state = State.ATTACK
 		else:
@@ -56,8 +55,6 @@ func update_state(delta):
 	else:
 		# go back to patrolling
 		current_state = State.PATROL
-	
-	update_timer -= delta
 	
 	match current_state:
 		State.CHASE:
@@ -75,10 +72,10 @@ func chase(delta):
 		return Vector3.ZERO
 
 	# tell navigation agent where we want to go
-	if update_timer > 0.0:
+	if nav_timer > 0.0:
 		return
 	
-	update_timer = UPDATE_TIME
+	nav_timer = NAV_TIME
 	set_target(target.global_position)
 	
 	# Navigation is finished / no path available.
@@ -122,7 +119,8 @@ func attack(delta):
 		return
 	
 	if is_aiming_at_target(target):
-		weapon_shooting()
+		#weapon_shooting()
+		pass
 	wait_timer = WAIT_TIME_BEFORE_ATTACK
 	
 
@@ -130,10 +128,10 @@ func capture(delta):
 	if not base:
 		return
 	# tell navigation agent where we want to go
-	if update_timer > 0.0:
+	if nav_timer > 0.0:
 		return
 			
-	update_timer = UPDATE_TIME
+	nav_timer = NAV_TIME
 	set_target(base.global_position)
 	
 	# stop when close enough

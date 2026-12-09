@@ -63,7 +63,6 @@ func _ready():
 	weapon.wielder = self
 	# set capture points
 	bases = get_tree().get_nodes_in_group("capture_points")
-	print("bases: ", bases)
 	
 	
 func _process(delta):

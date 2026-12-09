@@ -23,3 +23,7 @@ func _on_map_2_pressed() -> void:
 
 func _on_map_3_pressed() -> void:
 	selected_map = "res://scenes/screens/map_3.tscn"
+
+
+func _on_test_pressed() -> void:
+	selected_map = "res://scenes/screens/test_game.tscn"

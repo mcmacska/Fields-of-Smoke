@@ -89,8 +89,6 @@ func change_team(ally_team_name: String, enemy_team_name: String):
 	
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	print("body entered: ", body.get_groups())
-	
 	if body.is_in_group(enemy_group):
 		#enemy_counter += 1
 		enemies_in_area[body] = true
