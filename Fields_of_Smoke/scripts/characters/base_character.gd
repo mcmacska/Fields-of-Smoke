@@ -135,7 +135,6 @@ func is_aiming_at_target(target: Node3D) -> bool:
 
 func weapon_shooting():
 	if weapon.full_ammo < 1:
-		print("no ammo")
 		return
 	if weapon.current_ammo < 1:
 		weapon.reload()

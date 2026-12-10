@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://dcq0itiki86y8" path="res://scenes/characters/friend_body_2.tscn" id="5_aa8xs"]
 [ext_resource type="PackedScene" uid="uid://by6kg7dumhy33" path="res://scenes/ui/FriendMarker.tscn" id="6_0yw3g"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n06jw"]
-radius = 0.25585938
-height = 1.8049316
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aa8xs"]
+height = 1.8083496
+radius = 0.21044922
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1x05d"]
 points = PackedVector3Array(-80, 40, -50, 80, 40, -50, 80, -40, -50, -80, -40, -50, -10, -10, 5, 10, 10, 5, 10, -10, 5, -10, 10, 5, 0, 0, -70)
@@ -31,8 +31,8 @@ enemies_group_name = "enemies"
 script = ExtResource("3_jrfih")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=409270568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013061523, 0)
-shape = SubResource("CapsuleShape3D_n06jw")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015380859, 0)
+shape = SubResource("CylinderShape3D_aa8xs")
 
 [node name="Weapon" parent="." unique_id=70947009 instance=ExtResource("4_m7cjp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27998573, 0.23137525, 0)
@@ -44,7 +44,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1492522393 groups=["friends"]]
 visible = false
+collision_layer = 0
 collision_mask = 2
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=390682457]
 shape = SubResource("ConvexPolygonShape3D_1x05d")

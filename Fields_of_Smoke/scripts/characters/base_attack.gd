@@ -6,7 +6,6 @@ const AIM_DOT_THRESHOLD := 0.98480775
 
 func weapon_shooting():
 	if weapon.full_ammo < 1:
-		print("no ammo")
 		return
 	
 	if weapon.current_ammo < 1:
