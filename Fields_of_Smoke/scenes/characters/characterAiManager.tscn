@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://byld6ebx306rq"]
+
+[ext_resource type="Script" uid="uid://chl5xovk64ll6" path="res://scripts/characters/characterAiManager.gd" id="1_autml"]
+[ext_resource type="PackedScene" uid="uid://c6pey2hbuar2l" path="res://scenes/characters/enemy_2.tscn" id="2_fetaj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_83x2x"]
+
+[node name="CharacterAiManager" type="Node3D" unique_id=1942461830 node_paths=PackedStringArray("nav_agent_3d") groups=["enemies"]]
+script = ExtResource("1_autml")
+friends_group_name = "enemies"
+enemies_group_name = "friends"
+character = ExtResource("2_fetaj")
+nav_agent_3d = NodePath("NavigationAgent3D")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=847506134]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1132565797]
+mesh = SubResource("BoxMesh_83x2x")

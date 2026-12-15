@@ -52,7 +52,11 @@ var ads: bool = false
 signal ammo_changed(current, max)
 signal aim_changed(is_ads)
 signal hit()
-var shoot_requested := false
+
+var is_trigger_held: bool = false
+var is_trigger_pressed: bool = false
+var is_trigger_released: bool = false
+
 
 var current_interactable: Interactable
 
@@ -121,14 +125,15 @@ func _process(delta):
 		current_interactable = null
 	else:
 		# handle shooting # TODO: move bullet tracer spawning to _physics_process
+		is_trigger_held = false
+		is_trigger_pressed = false
+		is_trigger_released = false
 		if Input.is_action_pressed("shoot"):
-			if (await current_weapon.trigger_held(camera.global_transform) == true):
-				Achievements.increment_stat("shot", 1)
+			is_trigger_held = true
 		if Input.is_action_just_pressed("shoot"):
-			Achievements.increment_stat("shot", 1)
-			current_weapon.trigger_pressed(camera.global_transform)
+			is_trigger_pressed = true
 		if Input.is_action_just_released("shoot"):
-			current_weapon.trigger_released(camera.global_transform)
+			is_trigger_released = true
 		# aim down sight
 		if Input.is_action_just_pressed("ADS") and can_ads:
 			ads = true
@@ -168,6 +173,14 @@ func _physics_process(delta: float) -> void:
 	manage_movement()
 	move_and_slide()
 	add_movement_effects(delta)
+	if is_trigger_held:
+		if (await current_weapon.trigger_held(camera.global_transform) == true):
+			Achievements.increment_stat("shot", 1)
+	if is_trigger_pressed:
+		Achievements.increment_stat("shot", 1)
+		current_weapon.trigger_pressed(camera.global_transform)
+	if is_trigger_released:
+		current_weapon.trigger_released(camera.global_transform)
 
 
 func manage_direction(event):

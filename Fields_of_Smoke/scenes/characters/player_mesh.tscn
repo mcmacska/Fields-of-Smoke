@@ -17,10 +17,10 @@ outer_radius = 0.3
 
 [node name="player" unique_id=1321829767 instance=ExtResource("1_uasrd")]
 
-[node name="Cylinder" parent="." index="0" unique_id=641545106]
+[node name="Cylinder" parent="." index="0" unique_id=2127339935]
 layers = 8
 
-[node name="Cube" parent="." index="1" unique_id=323770482]
+[node name="Cube" parent="." index="1" unique_id=65398792]
 visible = false
 layers = 8
 

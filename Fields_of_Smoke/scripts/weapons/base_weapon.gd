@@ -106,7 +106,7 @@ func create_ray(camera_trans: Transform3D, shooter: CharacterBody3D):
 	var result = space_state.intersect_ray(query)
 	if result:
 		if has_bullet_effects:
-			#spawn_bullet_tracer(muzzle.global_position, to)
+			spawn_bullet_tracer(muzzle.global_position, to)
 			spawn_bullet_hole(result)
 			spawn_bullet_impact(result)
 		apply_damage(result.collider, shooter)

@@ -8,7 +8,7 @@ emission = Color(1.353256, 0.5157094, 0.39531216, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wtmn8"]
 material = SubResource("StandardMaterial3D_lk5xf")
-size = Vector3(0.01, 0.01, 0.1)
+size = Vector3(0.01, 0.01, 0.2)
 
 [node name="Projectile" type="MeshInstance3D" unique_id=959383208]
 mesh = SubResource("BoxMesh_wtmn8")
