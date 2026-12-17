@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cme2ngyc3yvqh"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_53fft"]
+
+[node name="enemy" type="Node3D" unique_id=1277572510]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=774360973]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.9, 0, 0, 0)
+mesh = SubResource("CylinderMesh_53fft")

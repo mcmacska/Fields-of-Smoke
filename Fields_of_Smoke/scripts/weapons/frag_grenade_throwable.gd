@@ -53,9 +53,7 @@ func set_push_strength(body: Node3D, direction:  Vector3):
 		
 
 func _on_damage_area_body_entered(body: Node3D) -> void:
-	print("body: ", body)
 	if "health" in body:
-		print(body.health)
 		bodies.append(body)
 		
 

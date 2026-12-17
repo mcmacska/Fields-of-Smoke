@@ -1,6 +1,6 @@
 extends BaseStates
 
-class_name BaseCharacter2
+class_name BaseCharacter1
 
 #var current_target: Node2D = null
 

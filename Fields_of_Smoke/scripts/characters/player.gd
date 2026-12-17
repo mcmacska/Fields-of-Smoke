@@ -332,8 +332,10 @@ func _check_interaction() -> void:
 		var collider = interact_ray.get_collider()
 		if collider is Interactable:
 			target = collider
-		elif collider.get_parent() is Interactable:
-			target = collider.get_parent()
+		elif collider != null:
+			var parent = collider.get_parent()
+			if parent is Interactable:
+				target = parent
 	
 	interactable_focused.emit(target)
 	
