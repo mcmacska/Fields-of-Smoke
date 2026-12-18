@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://csoucfw1nwlf4"]
+
+[ext_resource type="Script" uid="uid://b23gkiw3s2xye" path="res://scripts/characters/base/base_character.gd" id="1_e4wcf"]
+[ext_resource type="PackedScene" uid="uid://ctvsd1dx23lon" path="res://scenes/characters/enemy_body_2.tscn" id="3_ttv1t"]
+[ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="4_j7qxp"]
+[ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="5_ovd7t"]
+[ext_resource type="PackedScene" uid="uid://daqunao33a4d3" path="res://scenes/characters/enemy_body_no_bones.tscn" id="6_les7w"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7fwsr"]
+height = 1.8237305
+radius = 0.2084961
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aydar"]
+points = PackedVector3Array(-80, 40, -50, 80, 40, -50, 80, -40, -50, -80, -40, -50, -10, -10, 5, 10, 10, 5, 10, -10, 5, -10, 10, 5, 0, 0, -70)
+
+[node name="Character" type="CharacterBody3D" unique_id=1336977627 node_paths=PackedStringArray("nav_agent_3d") groups=["enemies"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_e4wcf")
+nav_agent_3d = NodePath("NavigationAgent3D")
+dead_scene = ExtResource("3_ttv1t")
+friends_group_name = "enemies"
+enemies_group_name = "friends"
+
+[node name="Health" type="Node" parent="." unique_id=1731313177]
+script = ExtResource("4_j7qxp")
+
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=409270568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.020629883, 0)
+shape = SubResource("CylinderShape3D_7fwsr")
+
+[node name="Weapon" parent="." unique_id=70947009 instance=ExtResource("5_ovd7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27998573, 0.23137525, 0)
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=2073667034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Body" parent="." unique_id=1768912279 instance=ExtResource("6_les7w")]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1823080115 groups=["enemies"]]
+visible = false
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2121553163]
+shape = SubResource("ConvexPolygonShape3D_aydar")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=847506134]
+
+[connection signal="died" from="." to="." method="_on_health_died"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

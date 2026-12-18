@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cvdsrcxktwu8i"]
+[gd_scene format=3 uid="uid://cqqg36fc0rusc"]
 
 [ext_resource type="Script" uid="uid://cv3armi72nvc2" path="res://scripts/characters/base/base_character_2.gd" id="1_vbqnq"]
 [ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="2_v8ns1"]
