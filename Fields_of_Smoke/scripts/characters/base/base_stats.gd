@@ -13,7 +13,6 @@ var health
 
 # var direction := Vector2.LEFT
 @export var attack_range := 500
-@export var dead_scene: Resource
 @export var speed: float = 10.0
 var patrol_points: Array[Node] = []
 @export var friends_group_name: String = ""

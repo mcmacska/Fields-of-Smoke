@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://byld6ebx306rq"]
 
 [ext_resource type="Script" uid="uid://chl5xovk64ll6" path="res://scripts/characters/characterAiManager.gd" id="1_autml"]
-[ext_resource type="PackedScene" uid="uid://cvdsrcxktwu8i" path="res://scenes/characters/enemy_3.tscn" id="2_fetaj"]
+[ext_resource type="PackedScene" uid="uid://cvdsrcxktwu8i" path="res://scenes/characters/enemy_simple.tscn" id="2_fetaj"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_83x2x"]
 

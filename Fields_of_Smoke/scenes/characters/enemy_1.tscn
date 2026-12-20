@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://csoucfw1nwlf4"]
+[gd_scene format=3 uid="uid://c6pey2hbuar2l"]
 
-[ext_resource type="Script" uid="uid://b23gkiw3s2xye" path="res://scripts/characters/base/base_character.gd" id="1_e4wcf"]
-[ext_resource type="PackedScene" uid="uid://ctvsd1dx23lon" path="res://scenes/characters/enemy_body_2.tscn" id="3_ttv1t"]
-[ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="4_j7qxp"]
-[ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="5_ovd7t"]
-[ext_resource type="PackedScene" uid="uid://daqunao33a4d3" path="res://scenes/characters/enemy_body_no_bones.tscn" id="6_les7w"]
+[ext_resource type="Script" uid="uid://b23gkiw3s2xye" path="res://scripts/characters/base/base_character.gd" id="1_nkvu3"]
+[ext_resource type="PackedScene" uid="uid://627fo52tgw1e" path="res://scenes/misc/loot_drop.tscn" id="2_7fwsr"]
+[ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="3_k4xaa"]
+[ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="3_oo0ni"]
+[ext_resource type="PackedScene" uid="uid://brkh8yre1w6v0" path="res://scenes/characters/enemy_body.tscn" id="6_7fwsr"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_7fwsr"]
 height = 1.8237305
@@ -13,29 +13,30 @@ radius = 0.2084961
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aydar"]
 points = PackedVector3Array(-80, 40, -50, 80, 40, -50, 80, -40, -50, -80, -40, -50, -10, -10, 5, 10, 10, 5, 10, -10, 5, -10, 10, 5, 0, 0, -70)
 
-[node name="Character" type="CharacterBody3D" unique_id=1336977627 node_paths=PackedStringArray("nav_agent_3d") groups=["enemies"]]
+[node name="Character" type="CharacterBody3D" unique_id=1336977627 node_paths=PackedStringArray("nav_agent_3d", "weapon") groups=["enemies"]]
 collision_layer = 2
 collision_mask = 5
-script = ExtResource("1_e4wcf")
+script = ExtResource("1_nkvu3")
 nav_agent_3d = NodePath("NavigationAgent3D")
-dead_scene = ExtResource("3_ttv1t")
+weapon = NodePath("Weapon")
+loot = ExtResource("2_7fwsr")
 friends_group_name = "enemies"
 enemies_group_name = "friends"
 
 [node name="Health" type="Node" parent="." unique_id=1731313177]
-script = ExtResource("4_j7qxp")
+script = ExtResource("3_k4xaa")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=409270568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.020629883, 0)
 shape = SubResource("CylinderShape3D_7fwsr")
 
-[node name="Weapon" parent="." unique_id=70947009 instance=ExtResource("5_ovd7t")]
+[node name="Weapon" parent="." unique_id=70947009 instance=ExtResource("3_oo0ni")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27998573, 0.23137525, 0)
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=2073667034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Body" parent="." unique_id=1768912279 instance=ExtResource("6_les7w")]
+[node name="Body" parent="." unique_id=1638146357 instance=ExtResource("6_7fwsr")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1823080115 groups=["enemies"]]
 visible = false
@@ -47,7 +48,6 @@ shape = SubResource("ConvexPolygonShape3D_aydar")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=847506134]
 
-[connection signal="died" from="." to="." method="_on_health_died"]
 [connection signal="died" from="Health" to="." method="_on_health_died"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

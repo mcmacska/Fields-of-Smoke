@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c4gkp0uypxdyi"
-path="res://.godot/imported/enemy_high_poly.glb-a0c37ef7e2e63d23bc78697035b159db.scn"
+uid="uid://cr4skvxfa5x2e"
+path="res://.godot/imported/enemy_no_bones.glb-b1fd03c90d299ec0d8989a1adb3c1883.scn"
 
 [deps]
 
-source_file="res://assets/characters/enemy_high_poly.glb"
-dest_files=["res://.godot/imported/enemy_high_poly.glb-a0c37ef7e2e63d23bc78697035b159db.scn"]
+source_file="res://assets/characters/enemy_no_bones.glb"
+dest_files=["res://.godot/imported/enemy_no_bones.glb-b1fd03c90d299ec0d8989a1adb3c1883.scn"]
 
 [params]
 
