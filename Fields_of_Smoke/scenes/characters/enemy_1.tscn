@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://627fo52tgw1e" path="res://scenes/misc/loot_drop.tscn" id="2_7fwsr"]
 [ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="3_k4xaa"]
 [ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="3_oo0ni"]
-[ext_resource type="PackedScene" uid="uid://brkh8yre1w6v0" path="res://scenes/characters/enemy_body.tscn" id="6_7fwsr"]
+[ext_resource type="PackedScene" uid="uid://brkh8yre1w6v0" path="res://scenes/bodies/enemy_body.tscn" id="6_7fwsr"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_7fwsr"]
 height = 1.8237305

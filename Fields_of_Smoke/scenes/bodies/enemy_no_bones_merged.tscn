@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ch6gxy0vn5h1"]
+
+[ext_resource type="PackedScene" uid="uid://c05gdtd0v1wyn" path="res://assets/characters/enemy_no_bones_merged.glb" id="1_x611r"]
+
+[node name="enemy_no_bones_merged" unique_id=514308310 instance=ExtResource("1_x611r")]

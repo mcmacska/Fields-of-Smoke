@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dsf3dharnjswa"]
 
 [ext_resource type="Script" uid="uid://b23gkiw3s2xye" path="res://scripts/characters/base/base_character.gd" id="1_aa8xs"]
-[ext_resource type="PackedScene" uid="uid://caka4ujirbg7i" path="res://scenes/characters/friend_body.tscn" id="2_1x05d"]
+[ext_resource type="PackedScene" uid="uid://caka4ujirbg7i" path="res://scenes/bodies/friend_body.tscn" id="2_1x05d"]
 [ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="3_jrfih"]
 [ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="4_m7cjp"]
-[ext_resource type="PackedScene" uid="uid://dcq0itiki86y8" path="res://scenes/characters/friend_body_2.tscn" id="5_aa8xs"]
+[ext_resource type="PackedScene" uid="uid://dcq0itiki86y8" path="res://scenes/bodies/friend_body_2.tscn" id="5_aa8xs"]
 [ext_resource type="PackedScene" uid="uid://by6kg7dumhy33" path="res://scenes/ui/FriendMarker.tscn" id="6_0yw3g"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_aa8xs"]
