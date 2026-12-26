@@ -19,6 +19,7 @@ func _ready() -> void:
 	# position
 	hip_position = Vector3(0.2, 0.37, -0.25)
 	ads_position = Vector3(0, 0.498, -0.12)
+	wielder = get_parent()
 
 
 func trigger_held(camera_trans: Transform3D) -> bool:

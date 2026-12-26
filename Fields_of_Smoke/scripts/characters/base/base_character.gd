@@ -87,15 +87,18 @@ func _on_health_died() -> void:
 	died.emit()
 	body.global_transform = global_transform
 	body.reparent(get_parent(), true)
-	body.died(push_direction.normalized() * push_strength)
+	if body.has_method("died"):
+		body.died(push_direction.normalized() * push_strength)
 	Achievements.increment_stat("kills", 1)
 	queue_free()
 	
 func _on_area_3d_body_entered(body_node: Node3D) -> void:
 	if body_node.is_in_group(enemies_group_name):
 		targets.append(body_node)
+		pass
 
 
 func _on_area_3d_body_exited(body_node: Node3D) -> void:
 	if body_node.is_in_group(enemies_group_name):
 		targets.erase(body_node)
+		pass

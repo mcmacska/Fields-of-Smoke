@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://o3rbvxe8rw6s"]
 
 [ext_resource type="Script" uid="uid://dh4e1wagxjecb" path="res://scripts/characters/respawn_point.gd" id="1_t0f7c"]
+[ext_resource type="PackedScene" uid="uid://shs6ckmxyqbh" path="res://assets/characters/respawn_point.glb" id="2_m2n8q"]
 
 [node name="RespawnPoint" type="Node3D" unique_id=651543150]
 script = ExtResource("1_t0f7c")
+
+[node name="respawn_point" parent="." unique_id=348394002 instance=ExtResource("2_m2n8q")]

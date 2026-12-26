@@ -1,45 +1,89 @@
-[gd_scene format=3 uid="uid://caka4ujirbg7i"]
+[gd_scene format=3 uid="uid://dcq0itiki86y8"]
 
-[ext_resource type="PackedScene" uid="uid://c76ajd1c1cp14" path="res://assets/characters/friend.glb" id="1_d1qqn"]
-[ext_resource type="Script" uid="uid://cpsa6eikq3lmp" path="res://scripts/characters/dead_body.gd" id="2_qiovb"]
+[ext_resource type="PackedScene" uid="uid://c76ajd1c1cp14" path="res://assets/characters/friend.glb" id="1_kdk8k"]
+[ext_resource type="Script" uid="uid://cpsa6eikq3lmp" path="res://scripts/characters/dead_body.gd" id="2_h5ro0"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d1qqn"]
-radius = 0.03461555
-height = 0.3461555
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wqopy"]
+radius = 0.061265588
+height = 0.6126559
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qiovb"]
-radius = 0.026724482
-height = 0.26724482
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f27g4"]
+radius = 0.023709293
+height = 0.23709294
 
-[node name="friend" unique_id=1921702277 instance=ExtResource("1_d1qqn")]
-script = ExtResource("2_qiovb")
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvxt"]
+radius = 0.023709292
+height = 0.23709291
 
-[node name="Timer" type="Timer" parent="." index="0" unique_id=1006553690]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_grpoo"]
+radius = 0.027044212
+height = 0.27044213
 
-[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(387489278) index="1" unique_id=1412777730]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lxw6"]
+radius = 0.027044212
+height = 0.27044213
 
-[node name="Physical Bone Bone" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="0" unique_id=1658940736]
-transform = Transform3D(1, 1.7486538e-20, -4.5035562e-11, -4.5035562e-11, 3.882829e-10, -1, 0, 1, 3.882829e-10, 0, 0.17307773, 0)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.794653e-12, -6.7203125e-11, 0.17307773)
-body_offset = Transform3D(1, 1.7486538e-20, -4.5035562e-11, -4.5035562e-11, 3.882829e-10, -1, 0, 1, 3.882829e-10, 0, 0.17307773, 0)
-bone_name = "Bone"
+[node name="friend" unique_id=1081765807 instance=ExtResource("1_kdk8k")]
+script = ExtResource("2_h5ro0")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone" index="0" unique_id=144870354]
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1066189526) index="5" unique_id=396830431]
+visible = false
+active = false
+
+[node name="Physical Bone Torso" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="0" unique_id=78602207]
+transform = Transform3D(-1, -3.9334083e-07, 4.2025734e-09, 1.7951772e-08, -0.056306593, -0.99841356, 3.9295344e-07, -0.99841356, 0.05630659, 0.00015581239, 0.3238388, -0.026777392)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8231234e-08, -4.780867e-07, 0.30632892)
+body_offset = Transform3D(1.0000002, -2.3874236e-12, -4.5785598e-11, -4.5790927e-11, -3.874302e-07, -1, 2.3305802e-12, 1.0000002, -3.9115548e-07, 2.8245267e-08, 0.30632892, 5.979091e-07)
+bone_name = "Torso"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Torso" index="0" unique_id=1560958566]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_d1qqn")
+shape = SubResource("CapsuleShape3D_wqopy")
 
-[node name="Physical Bone Bone_001" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="1" unique_id=2117075820]
-transform = Transform3D(1, -6.80501e-10, -9.313418e-10, -9.313418e-10, 5.382276e-09, -1, 6.80501e-10, 1, 5.382276e-09, 0, 0.13362241, -1.8626451e-09)
+[node name="Physical Bone UpperArm_l" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="1" unique_id=1318629086]
+transform = Transform3D(0.7562504, -0.011654895, 0.65417856, -0.6542796, -0.016384969, 0.75607526, 0.0019067174, -0.9997979, -0.020016696, -0.2529701, 0.50858784, -0.003915636)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2444813e-10, 1.1434524e-09, 0.13362241)
-body_offset = Transform3D(1, -6.80501e-10, -9.313418e-10, -9.313418e-10, 5.382276e-09, -1, 6.80501e-10, 1, 5.382276e-09, 0, 0.13362241, -1.8626451e-09)
-bone_name = "Bone.001"
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1518855e-08, 7.152839e-07, 0.118546516)
+body_offset = Transform3D(0.9999997, 1.3080426e-06, 6.0328966e-07, 3.1727177e-07, -2.2351742e-08, -1.0000001, -1.3003591e-06, 1.0000004, -3.1664968e-08, 0, 0.11854653, -7.1153045e-07)
+bone_name = "UpperArm.l"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
 joint_constraints/impulse_clamp = 0.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone_001" index="0" unique_id=1238761680]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone UpperArm_l" index="0" unique_id=1180890242]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_qiovb")
+shape = SubResource("CapsuleShape3D_f27g4")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Physical Bone UpperArm_r" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="2" unique_id=1925534514]
+transform = Transform3D(0.75625014, 0.011656928, -0.6541788, 0.6542799, -0.016387952, 0.7560749, -0.0019071393, -0.9997978, -0.020020282, 0.25297013, 0.50858796, -0.00391642)
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.892329e-08, -4.4449033e-07, 0.11854644)
+body_offset = Transform3D(1.0000005, -1.2861565e-06, -9.1549373e-07, -5.637594e-07, 3.7644058e-06, -1.0000002, 1.2762612e-06, 1.0000004, 3.7495047e-06, 5.9604645e-08, 0.11854647, 0)
+bone_name = "UpperArm.r"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone UpperArm_r" index="0" unique_id=2042221019]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_snvxt")
+
+[node name="Physical Bone Hip_L" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="3" unique_id=1049523047]
+transform = Transform3D(0.06214157, -0.8554551, 0.51413524, -1.4707432e-06, 0.51513076, 0.85711163, -0.9980673, -0.05326302, 0.032009777, -0.06936431, -0.09790488, -0.013856913)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6826464e-08, 2.1535234e-06, 0.13522123)
+body_offset = Transform3D(1.0000001, 5.699694e-07, 1.2554228e-06, 1.3150275e-06, -7.901108e-07, -1.0000002, -5.5134296e-07, 1.0000002, -7.0477836e-07, -1.2293458e-07, 0.13522126, -2.058223e-06)
+bone_name = "Hip.L"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip_L" index="0" unique_id=284811359]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_grpoo")
+
+[node name="Physical Bone Hip_R" type="PhysicalBone3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D" index="4" unique_id=1610274299]
+transform = Transform3D(0.062141623, 0.8554555, -0.5141345, -2.3554456e-09, 0.5151301, 0.857112, 0.9980674, -0.05326233, 0.032011025, 0.069365956, -0.09790374, -0.013857161)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8333683e-08, 4.3503622e-08, 0.1352211)
+body_offset = Transform3D(1, 1.3783574e-07, -1.0803342e-07, -4.0978193e-08, -1.5669502e-07, -0.9999998, -1.4901161e-08, 0.99999994, -1.701992e-07, -3.7252903e-09, 0.13522108, -2.0489097e-08)
+bone_name = "Hip.R"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip_R" index="0" unique_id=1403246633]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_5lxw6")

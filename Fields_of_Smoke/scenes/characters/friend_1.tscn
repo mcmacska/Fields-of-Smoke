@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://dsf3dharnjswa"]
 
 [ext_resource type="Script" uid="uid://b23gkiw3s2xye" path="res://scripts/characters/base/base_character.gd" id="1_aa8xs"]
-[ext_resource type="PackedScene" uid="uid://caka4ujirbg7i" path="res://scenes/bodies/friend_body.tscn" id="2_1x05d"]
 [ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="3_jrfih"]
 [ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="4_m7cjp"]
-[ext_resource type="PackedScene" uid="uid://dcq0itiki86y8" path="res://scenes/bodies/friend_body_2.tscn" id="5_aa8xs"]
+[ext_resource type="PackedScene" uid="uid://dcq0itiki86y8" path="res://scenes/bodies/friend_body.tscn" id="5_aa8xs"]
 [ext_resource type="PackedScene" uid="uid://by6kg7dumhy33" path="res://scenes/ui/FriendMarker.tscn" id="6_0yw3g"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_aa8xs"]
@@ -14,7 +13,7 @@ radius = 0.21044922
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1x05d"]
 points = PackedVector3Array(-80, 40, -50, 80, 40, -50, 80, -40, -50, -80, -40, -50, -10, -10, 5, 10, 10, 5, 10, -10, 5, -10, 10, 5, 0, 0, -70)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_aa8xs"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_h8hv3"]
 viewport_path = NodePath("SubViewport")
 
 [node name="Character" type="CharacterBody3D" unique_id=1336977627 node_paths=PackedStringArray("nav_agent_3d", "weapon") groups=["friends"]]
@@ -22,7 +21,6 @@ collision_mask = 7
 script = ExtResource("1_aa8xs")
 nav_agent_3d = NodePath("NavigationAgent3D")
 weapon = NodePath("Weapon")
-dead_scene = ExtResource("2_1x05d")
 speed = 8.0
 friends_group_name = "friends"
 enemies_group_name = "enemies"
@@ -40,7 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27998573, 0.23137525, 0)
 [node name="Muzzle" type="Node3D" parent="." unique_id=2073667034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Body" parent="." unique_id=1266251420 instance=ExtResource("5_aa8xs")]
+[node name="Body" parent="." unique_id=799693563 instance=ExtResource("5_aa8xs")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1492522393 groups=["friends"]]
 visible = false
@@ -53,7 +51,7 @@ shape = SubResource("ConvexPolygonShape3D_1x05d")
 
 [node name="FriendMarker" parent="." unique_id=1319477072 instance=ExtResource("6_0yw3g")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 1.1300535, 0)
-texture = SubResource("ViewportTexture_aa8xs")
+texture = SubResource("ViewportTexture_h8hv3")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=543913141]
 

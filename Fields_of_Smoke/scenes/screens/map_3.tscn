@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cfgxdv2w3l564" path="res://assets/background/sky_1.exr" id="2_6y47d"]
 [ext_resource type="PackedScene" uid="uid://c67g8lo0w6ngc" path="res://assets/structures/plowena_a.glb" id="3_41a1a"]
 [ext_resource type="PackedScene" uid="uid://dmh0xdhi3qwgo" path="res://scenes/characters/player.tscn" id="4_1yf5l"]
-[ext_resource type="PackedScene" uid="uid://dsf3dharnjswa" path="res://scenes/characters/friend_2.tscn" id="6_o27hj"]
+[ext_resource type="PackedScene" uid="uid://dsf3dharnjswa" path="res://scenes/characters/friend_1.tscn" id="6_o27hj"]
 [ext_resource type="PackedScene" uid="uid://baxgt4igkjr72" path="res://scenes/screens/pause_menu.tscn" id="7_2tn8u"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5cypo"]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b23gkiw3s2xye" path="res://scripts/characters/base/base_character.gd" id="1_nkvu3"]
 [ext_resource type="PackedScene" uid="uid://627fo52tgw1e" path="res://scenes/misc/loot_drop.tscn" id="2_7fwsr"]
 [ext_resource type="Script" uid="uid://duxj8fb6a54by" path="res://scripts/Health.gd" id="3_k4xaa"]
-[ext_resource type="PackedScene" uid="uid://c8hc4y4nw5rsk" path="res://scenes/weapons/weapon.tscn" id="3_oo0ni"]
+[ext_resource type="PackedScene" uid="uid://egvjitohxd8h" path="res://scenes/weapons/smg62.tscn" id="4_0o106"]
 [ext_resource type="PackedScene" uid="uid://brkh8yre1w6v0" path="res://scenes/bodies/enemy_body.tscn" id="6_7fwsr"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_7fwsr"]
@@ -30,8 +30,7 @@ script = ExtResource("3_k4xaa")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.020629883, 0)
 shape = SubResource("CylinderShape3D_7fwsr")
 
-[node name="Weapon" parent="." unique_id=70947009 instance=ExtResource("3_oo0ni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27998573, 0.23137525, 0)
+[node name="Weapon" parent="." unique_id=70947009 instance=ExtResource("4_0o106")]
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=2073667034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

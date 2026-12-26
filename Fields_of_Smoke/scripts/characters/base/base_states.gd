@@ -124,13 +124,38 @@ func attack(delta):
 	wait_timer = WAIT_TIME_BEFORE_ATTACK
 	
 
+func capture_1(delta):
+	if not base:
+		return
+
+	if nav_timer > 0.0:
+		return
+
+	nav_timer = NAV_TIME
+	set_target(base.global_position)
+	
+	# stop when close enough
+	if global_position.distance_squared_to(base.global_position) < 4.0:
+		velocity = Vector3.ZERO
+		return
+
+	if nav_agent_3d.is_navigation_finished():
+		velocity = Vector3.ZERO
+		return
+
+	var next_position = nav_agent_3d.get_next_path_position()
+	var dir = global_position.direction_to(next_position)
+
+	velocity = dir * speed
+	
+
 func capture(delta):
 	if not base:
 		return
 	# tell navigation agent where we want to go
 	if nav_timer > 0.0:
 		return
-			
+
 	nav_timer = NAV_TIME
 	set_target(base.global_position)
 	

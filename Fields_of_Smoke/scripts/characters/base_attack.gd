@@ -46,17 +46,25 @@ func is_aiming_at_target(enemy: Node3D) -> bool:
 	return dot * dot > AIM_DOT_THRESHOLD * AIM_DOT_THRESHOLD * dir.length_squared()
 
 
+#func rotate_towards_old(dir: Vector3, delta: float) -> void:
+	#if dir.length_squared() < 0.000001:
+		#return
+	#var target_rotation := Basis.looking_at(dir, Vector3.UP).get_rotation_quaternion()
+	#var current_rotation := global_basis.get_rotation_quaternion()
+	#var weight := clampf(5.0 * delta, 0.0, 1.0)
+	#global_basis = Basis(current_rotation.slerp(target_rotation, weight))
+
+
 func rotate_towards(dir: Vector3, delta: float) -> void:
 	if dir.length_squared() < 0.000001:
 		return
-
-	var target_rotation := Basis.looking_at(dir, Vector3.UP).get_rotation_quaternion()
-	var current_rotation := global_basis.get_rotation_quaternion()
-
-	var weight := clampf(5.0 * delta, 0.0, 1.0)
-
-	global_basis = Basis(current_rotation.slerp(target_rotation, weight))
-
+	var target_yaw := atan2(-dir.x, -dir.z)
+	global_rotation.y = lerp_angle(
+		global_rotation.y,
+		target_yaw,
+		clampf(5.0 * delta, 0.0, 1.0)
+	)
+	
 
 func take_damage(amount):
 	health -= amount

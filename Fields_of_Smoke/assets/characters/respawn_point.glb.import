@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ct7dldftjrt0d"
-path="res://.godot/imported/enemy_old.glb-a430ae843a0ce249813b0f19a2ab92f8.scn"
+uid="uid://shs6ckmxyqbh"
+path="res://.godot/imported/respawn_point.glb-9bac8f4bff6b77336fa73836dc9ae835.scn"
 
 [deps]
 
-source_file="res://assets/characters/enemy_old.glb"
-dest_files=["res://.godot/imported/enemy_old.glb-a430ae843a0ce249813b0f19a2ab92f8.scn"]
+source_file="res://assets/characters/respawn_point.glb"
+dest_files=["res://.godot/imported/respawn_point.glb-9bac8f4bff6b77336fa73836dc9ae835.scn"]
 
 [params]
 

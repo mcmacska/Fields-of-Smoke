@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dmh0xdhi3qwgo" path="res://scenes/characters/player.tscn" id="4_q7ch5"]
 [ext_resource type="PackedScene" uid="uid://o3rbvxe8rw6s" path="res://scenes/misc/respawn_point.tscn" id="5_cs2f8"]
 [ext_resource type="PackedScene" uid="uid://c6pey2hbuar2l" path="res://scenes/characters/enemy_1.tscn" id="6_cs2f8"]
-[ext_resource type="PackedScene" uid="uid://dsf3dharnjswa" path="res://scenes/characters/friend_2.tscn" id="8_0fkex"]
+[ext_resource type="PackedScene" uid="uid://dsf3dharnjswa" path="res://scenes/characters/friend_1.tscn" id="8_0fkex"]
 [ext_resource type="PackedScene" uid="uid://baxgt4igkjr72" path="res://scenes/screens/pause_menu.tscn" id="8_jqhwc"]
 [ext_resource type="PackedScene" uid="uid://dkaebtke8316y" path="res://scenes/areas/base_small.tscn" id="9_q7ch5"]
 [ext_resource type="PackedScene" uid="uid://byh5mjsom0113" path="res://scenes/misc/target.tscn" id="9_w1shy"]
@@ -50,32 +50,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0488472, 0.28761888, 53.885
 transform = Transform3D(0.32082793, 0, -0.9471375, 0, 1, 0, 0.9471375, 0, 0.32082793, -11.339, 1.182, 64.558)
 
 [node name="RespawnPoint" parent="." unique_id=651543150 instance=ExtResource("5_cs2f8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.296, -1.353, -161.748)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.497237, -3.1898417, -172.99367)
+character = ExtResource("6_cs2f8")
+spawn_count = 10
+spawn_radius = 10.0
+formation_spacing = 3.0
 
-[node name="RespawnPoint2" parent="." unique_id=1361742409 instance=ExtResource("5_cs2f8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.296, 1.182, 69.038)
+[node name="RespawnPoint2" parent="." unique_id=985246938 instance=ExtResource("5_cs2f8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.026844, -3.1898417, -172.99367)
+character = ExtResource("6_cs2f8")
+spawn_count = 10
 
-[node name="Enemy1" parent="." unique_id=1958973556 instance=ExtResource("6_cs2f8")]
+[node name="RespawnPoint3" parent="." unique_id=1699368626 instance=ExtResource("5_cs2f8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.461132, -3.1898417, -172.99367)
+character = ExtResource("6_cs2f8")
+spawn_count = 10
+
+[node name="RespawnPoint4" parent="." unique_id=181606720 instance=ExtResource("5_cs2f8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.918802, -3.1898417, -172.99367)
+character = ExtResource("6_cs2f8")
+spawn_count = 10
+
+[node name="Enemy1" parent="." unique_id=1336977627 instance=ExtResource("6_cs2f8")]
 transform = Transform3D(-0.998546, 0, -0.05390449, 0, 1, 0, 0.05390449, 0, -0.998546, -11.827623, -1.3531132, -162.5321)
 
-[node name="Enemy2" parent="." unique_id=1528038166 instance=ExtResource("6_cs2f8")]
-transform = Transform3D(-0.9672411, 0, -0.25385916, 0, 1, 0, 0.25385916, 0, -0.9672411, -13.819706, -1.353, -162.532)
-
-[node name="Enemy3" parent="." unique_id=889488898 instance=ExtResource("6_cs2f8")]
-transform = Transform3D(-0.99526304, 0, 0.09721816, 0, 1, 0, -0.09721816, 0, -0.99526304, -16.27655, -1.3531132, -162.5321)
-
-[node name="Enemy4" parent="." unique_id=186104481 instance=ExtResource("6_cs2f8")]
-transform = Transform3D(-0.99201596, 0, -0.12611234, 0, 1, 0, 0.12611234, 0, -0.99201596, -18.79224, -1.353, -162.532)
-
-[node name="Friend1" parent="." unique_id=1977722120 instance=ExtResource("8_0fkex")]
+[node name="Friend1" parent="." unique_id=2117793689 instance=ExtResource("8_0fkex")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.595, 1.182, 63.783)
 should_capture = false
 
-[node name="Friend2" parent="." unique_id=362117341 instance=ExtResource("8_0fkex")]
+[node name="Friend2" parent="." unique_id=960023155 instance=ExtResource("8_0fkex")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.912, 1.182, 63.783)
 should_capture = false
 
-[node name="Friend3" parent="." unique_id=39047789 instance=ExtResource("8_0fkex")]
+[node name="Friend3" parent="." unique_id=1553347378 instance=ExtResource("8_0fkex")]
 transform = Transform3D(0.49218053, 0, 0.8704933, 0, 1, 0, -0.8704933, 0, 0.49218053, 72.432884, 1.1819962, 103.39911)
 should_capture = false
 
