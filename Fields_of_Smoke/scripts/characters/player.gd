@@ -85,7 +85,8 @@ func _on_died():
 func _ready():
 	health.died.connect(_on_died)
 	# add starter weapons
-	add_weapon(preload("res://scenes/weapons/weapon.tscn"))
+	#add_weapon(preload("res://scenes/weapons/weapon.tscn"))
+	add_weapon(preload("res://scenes/weapons/musket.tscn"))
 	add_weapon(preload("res://scenes/weapons/smg62.tscn"))
 	add_weapon(preload("res://scenes/weapons/smoke_grenade.tscn"))
 	add_weapon(preload("res://scenes/weapons/frag_grenade.tscn"))

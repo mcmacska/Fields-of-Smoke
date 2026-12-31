@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bnpcklnnn7xma"]
+
+[ext_resource type="Script" uid="uid://ce7jq6qnmnlr3" path="res://scripts/weapons/musket.gd" id="1_7chw3"]
+[ext_resource type="PackedScene" uid="uid://1eeivr1vor4q" path="res://scenes/misc/bullet_hole.tscn" id="2_4kere"]
+[ext_resource type="PackedScene" uid="uid://vk2xkl3l8p2g" path="res://scenes/misc/bullet_impact.tscn" id="3_8ne7a"]
+[ext_resource type="PackedScene" uid="uid://dxqyuux56j7cc" path="res://scenes/weapons/bullet_tracer.tscn" id="4_2dqtf"]
+[ext_resource type="PackedScene" uid="uid://bc0rgniruu3bb" path="res://assets/weapons/musket.glb" id="5_p5xex"]
+[ext_resource type="PackedScene" uid="uid://c7x4gkses0oq4" path="res://assets/weapons/muzzle.glb" id="6_xkw08"]
+[ext_resource type="AudioStream" uid="uid://mpt1joh3um3u" path="res://assets/weapons/gunshot_rifle.mp3" id="7_op6ho"]
+[ext_resource type="AudioStream" uid="uid://cgcrv7mgqikr5" path="res://assets/weapons/reload_rifle.mp3" id="8_2at2g"]
+
+[node name="Weapon" type="Node3D" unique_id=70947009]
+script = ExtResource("1_7chw3")
+bullet_hole_scene = ExtResource("2_4kere")
+bullet_impact_scene = ExtResource("3_8ne7a")
+bullet_tracer_scene = ExtResource("4_2dqtf")
+
+[node name="musket" parent="." unique_id=1146052192 instance=ExtResource("5_p5xex")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049197942, -0.011156008)
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=1641798917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049167886, -1.1516377)
+
+[node name="MuzzleFlash" parent="Muzzle" unique_id=47607579 instance=ExtResource("6_xkw08")]
+visible = false
+
+[node name="Flash" type="OmniLight3D" parent="Muzzle" unique_id=1804706399]
+visible = false
+light_color = Color(0.96875, 0.6322056, 0.27624512, 1)
+light_energy = 0.2
+omni_range = 0.9799919
+
+[node name="GunshotSound" type="AudioStreamPlayer3D" parent="." unique_id=817747110]
+stream = ExtResource("7_op6ho")
+max_distance = 96.0
+max_polyphony = 2
+
+[node name="ReloadSound" type="AudioStreamPlayer3D" parent="." unique_id=1681175736]
+stream = ExtResource("8_2at2g")
+max_distance = 20.0
+max_polyphony = 2

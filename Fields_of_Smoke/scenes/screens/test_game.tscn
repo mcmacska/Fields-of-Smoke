@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dsf3dharnjswa" path="res://scenes/characters/friend_1.tscn" id="4_0fdm5"]
 [ext_resource type="PackedScene" uid="uid://dmh0xdhi3qwgo" path="res://scenes/characters/player.tscn" id="4_w1orc"]
 [ext_resource type="PackedScene" uid="uid://o3rbvxe8rw6s" path="res://scenes/misc/respawn_point.tscn" id="5_8avj2"]
-[ext_resource type="PackedScene" uid="uid://dpawfkro6vakv" path="res://scenes/characters/enemy_no_bones.tscn" id="5_woff5"]
+[ext_resource type="PackedScene" uid="uid://c6pey2hbuar2l" path="res://scenes/characters/enemy_1.tscn" id="6_0fdm5"]
 [ext_resource type="PackedScene" uid="uid://byh5mjsom0113" path="res://scenes/misc/target.tscn" id="6_8avj2"]
 [ext_resource type="PackedScene" uid="uid://yak5xtimvwh8" path="res://scenes/areas/base.tscn" id="7_dnoeg"]
 [ext_resource type="PackedScene" uid="uid://dkaebtke8316y" path="res://scenes/areas/base_small.tscn" id="8_w1orc"]
@@ -64,9 +64,9 @@ should_capture = false
 
 [node name="RespawnPoint" parent="." unique_id=651543150 instance=ExtResource("5_8avj2")]
 transform = Transform3D(-0.99526304, 0, 0.09721816, 0, 1, 0, -0.09721816, 0, -0.99526304, -1.049, 0.01, -59.986)
-character = ExtResource("5_woff5")
-spawn_count = 80
-spawn_radius = 30.0
+character = ExtResource("6_0fdm5")
+spawn_count = 90
+spawn_radius = 80.0
 formation_spacing = 4.0
 
 [node name="PatrolPoints" type="Node" parent="." unique_id=1421993215]
